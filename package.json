@@ -1,0 +1,20 @@
+{
+  "name": "paygauge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PayGauge — spending-policy vault for AI agent payments on Stellar (Soroban contract + web dashboard)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "deploy:testnet": "node scripts/deploy-testnet.mjs",
+    "demo:testnet": "node scripts/integration-testnet.mjs",
+    "test": "cargo test --manifest-path contracts/paygauge/Cargo.toml"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

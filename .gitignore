@@ -1,0 +1,9 @@
+node_modules/
+contracts/paygauge/target/
+contracts/paygauge/test_snapshots/
+.env
+.env.*
+*.secret.json
+keys/
+/workspace/work/paygauge-secrets
+.DS_Store

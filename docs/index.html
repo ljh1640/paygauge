@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PayGauge — spending-policy vaults for AI agent wallets on Stellar</title>
+    <meta
+      name="description"
+      content="PayGauge is a Soroban smart contract on Stellar that lets an AI agent pay from your vault without ever holding your keys — every payment is checked on-chain against per-transaction, daily and lifetime limits."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark">🛰️</span>
+        <span class="brand-name">PayGauge</span>
+      </a>
+      <nav class="nav">
+        <a href="#demo">Live vault</a>
+        <a href="#sandbox">Launch yours</a>
+        <a href="#how">How it works</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-badge">Stellar Hacks: Full Orbit · Soroban · Testnet</div>
+        <h1>Give your AI agent a wallet.<br /><span class="grad">Not your keys.</span></h1>
+        <p class="hero-sub">
+          PayGauge is a <strong>Soroban spending-policy vault</strong> on Stellar. You deposit XLM once, set the rules
+          for each agent, and every payment an agent tries is enforced <em>on-chain</em>: per-transaction cap, daily cap,
+          lifetime budget, expiry, and an optional single-merchant allowlist. The owner can pause, re-limit or revoke an
+          agent at any moment — the agent never touches the vault’s keys.
+        </p>
+        <div class="hero-links" id="hero-links"></div>
+      </section>
+
+      <section id="demo" class="section">
+        <div class="section-head">
+          <div>
+            <h2><span class="dot dot-live"></span> Live vault on Stellar testnet</h2>
+            <p>
+              This is a real contract deployed on testnet. Two agents (<strong>Scout</strong> and <strong>Roast</strong>)
+              spend from the vault under different policies. Use the buttons below to make them pay — try an amount the
+              policy forbids and watch the contract reject it.
+            </p>
+          </div>
+          <button class="btn btn-small" data-action="refresh-demo">↻ Refresh state</button>
+        </div>
+        <div id="demo-vault">
+          <div class="loading">Reading vault state from Stellar testnet…</div>
+        </div>
+      </section>
+
+      <section id="sandbox" class="section">
+        <div class="section-head">
+          <div>
+            <h2><span class="dot dot-purple"></span> Launch your own vault</h2>
+            <p>
+              No wallet extension needed. The dashboard generates throwaway testnet keys in your tab, deploys a fresh
+              PayGauge contract, funds it and hands you the owner controls. Everything you do here is a real testnet
+              transaction you can open in Stellar Expert.
+            </p>
+          </div>
+        </div>
+        <div id="sandbox-root"></div>
+      </section>
+
+      <section id="how" class="section how">
+        <h2>How PayGauge works</h2>
+        <div class="how-grid">
+          <div class="how-card">
+            <div class="how-num">1</div>
+            <h3>Owner deposits once</h3>
+            <p>
+              The vault holds native XLM (the Stellar Asset Contract) or any SAC token. The owner’s key only ever signs
+              deposits, withdrawals and policy changes.
+            </p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">2</div>
+            <h3>Agent pays with its own key</h3>
+            <p>
+              An AI agent calls <code>pay(agent, merchant, amount, memo)</code> signed only by the agent’s own address.
+              The contract runs the policy checklist on-chain before any tokens move.
+            </p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">3</div>
+            <h3>Rules enforced by code</h3>
+            <p>
+              Per-transaction limit, daily limit (UTC day), lifetime budget, expiry timestamp, optional merchant
+              allowlist, pause / resume / revoke by the owner. Rejections return typed error codes.
+            </p>
+          </div>
+        </div>
+
+        <div class="contract-functions">
+          <h3>Contract API <span class="muted">(17 exported functions · Soroban SDK v30)</span></h3>
+          <div class="fn-grid">
+            <div><code>__constructor(owner, token)</code><span>sets the vault owner and asset</span></div>
+            <div><code>deposit(from, amount)</code><span>owner moves tokens into the vault</span></div>
+            <div><code>withdraw(owner, to, amount)</code><span>owner takes unspent funds back</span></div>
+            <div><code>create_agent(owner, agent, policy)</code><span>register an agent with limits</span></div>
+            <div><code>set_policy(owner, agent, policy)</code><span>change limits, keep spend history</span></div>
+            <div><code>pause / resume / revoke</code><span>owner switches on an agent</span></div>
+            <div><code>pay(agent, merchant, amount, memo)</code><span>agent-initiated, policy-checked payment</span></div>
+            <div><code>get_agent · list_agents · stats</code><span>views for dashboards</span></div>
+            <div><code>recent_payments · remaining_budget</code><span>on-chain activity feed</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        Built for <strong>Stellar Hacks: Full Orbit</strong> (DoraHacks) · Soroban contract in Rust · Dashboard in vanilla
+        JS + <code>@stellar/stellar-sdk</code> · Source: <a href="https://github.com/ljh1640/paygauge" target="_blank" rel="noopener">github.com/ljh1640/paygauge</a>
+      </div>
+      <div class="footer-note">
+        Demo vault: contract <code>CAN76X5X…2NDRKT</code> on Stellar testnet. Testnet XLM has no real value.
+      </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.bundle.js"></script>
+  </body>
+</html>
