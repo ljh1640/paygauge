@@ -278,12 +278,12 @@ record(
 );
 record(
   'recent_payments holds all 5 payments, newest first (carol’s 1 XLM)',
-  recent.ok && recent.native.length === 5 && recent.native[0].amount === '10000000' && recent.native[0].memo === 'before expiry',
+  recent.ok && recent.native.length === 5 && recent.native[0].amount === 10000000n && recent.native[0].memo === 'before expiry',
   recent.ok ? `${recent.native.length} records` : String(recent.error),
 );
 record(
   'alice record: revoked, spent 8 XLM, 3 payments',
-  aliceView.ok && aliceView.native.revoked === true && aliceView.native.spent === '80000000' && aliceView.native.tx_count === 3,
+  aliceView.ok && aliceView.native.revoked === true && aliceView.native.spent === 80000000n && aliceView.native.tx_count === 3,
   aliceView.ok ? `spent=${aliceView.native.spent} tx=${aliceView.native.tx_count} revoked=${aliceView.native.revoked}` : String(aliceView.error),
 );
 

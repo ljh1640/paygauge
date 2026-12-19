@@ -280,7 +280,7 @@ function activityHtml(ctx, contractId) {
 function renderDemo() {
   const root = document.getElementById('demo-vault');
   const d = state.demo;
-  if (d.loading) {
+  if (d.loading && !d.stats && !d.error) {
     root.innerHTML = `<div class="loading">Reading vault state from Stellar testnet…</div>`;
     return;
   }
@@ -426,6 +426,7 @@ async function refresh(scope) {
   } catch (e) {
     ctx.error = String(e.message || e);
   }
+  if (scope === 'demo') state.demo.loading = false;
   render();
 }
 
