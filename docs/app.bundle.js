@@ -39,7 +39,7 @@ ${JSON.stringify(o)}`);return o.getTransactionResponse}};r(et,"Errors",{ExpiredS
         <label class="field field-amount">
           <span>Amount (XLM)</span>
           <div class="amount-row">
-            <input name="amount" type="number" min="0.01" step="0.25" value="1" required />
+            <input name="amount" type="number" min="0.01" step="any" value="1" required />
             <div class="chips">
               ${[.5,1,2,4,5].map(y=>`<button type="button" class="chip" data-action="set-amount" data-amount="${y}">${y}</button>`).join("")}
             </div>
@@ -138,9 +138,9 @@ ${JSON.stringify(o)}`);return o.getTransactionResponse}};r(et,"Errors",{ExpiredS
         <p>Generates an owner + agent keypair <strong>inside this browser tab</strong> (never sent anywhere), funds both through Friendbot, deploys a brand-new PayGauge contract from the on-chain WASM, deposits 30 testnet XLM and creates your agent with the policy you choose. Takes ~20\u201330 seconds.</p>
       </div>
       <div class="sandbox-fields">
-        <label class="field"><span>Per-transaction limit (XLM)</span><input name="perTx" type="number" min="0.01" step="0.5" value="1" required /></label>
-        <label class="field"><span>Daily limit (XLM \xB7 0 = none)</span><input name="daily" type="number" min="0" step="0.5" value="3" required /></label>
-        <label class="field"><span>Lifetime budget (XLM)</span><input name="total" type="number" min="0.01" step="1" value="10" required /></label>
+        <label class="field"><span>Per-transaction limit (XLM)</span><input name="perTx" type="number" min="0.01" step="any" value="1" required /></label>
+        <label class="field"><span>Daily limit (XLM \xB7 0 = none)</span><input name="daily" type="number" min="0" step="any" value="3" required /></label>
+        <label class="field"><span>Lifetime budget (XLM)</span><input name="total" type="number" min="0.01" step="any" value="10" required /></label>
         <label class="field"><span>Merchant allowlist</span><select name="merchant">${['<option value="">Any merchant (no allowlist)</option>',...Object.entries(Or.merchants).map(([e,t])=>`<option value="${e}">Only ${Ue(t.emoji)} ${Ue(t.label)}</option>`)].join("")}</select></label>
       </div>
       <button type="submit" class="btn btn-primary" ${Je.launching?"disabled":""}>${Je.launching?"Launching\u2026":"Launch sandbox vault on testnet"}</button>
@@ -162,9 +162,9 @@ ${JSON.stringify(o)}`);return o.getTransactionResponse}};r(et,"Errors",{ExpiredS
       <form class="owner-form" data-form="set-policy">
         <div class="owner-form-title">Update policy</div>
         <div class="sandbox-fields">
-          <label class="field"><span>Per tx (XLM)</span><input name="perTx" type="number" min="0.01" step="0.5" value="${a?Fs(a.per_tx_limit):1}" required /></label>
-          <label class="field"><span>Daily (XLM, 0 = none)</span><input name="daily" type="number" min="0" step="0.5" value="${a?Fs(a.daily_limit):3}" required /></label>
-          <label class="field"><span>Budget (XLM)</span><input name="total" type="number" min="0.01" step="1" value="${a?Fs(a.total_budget):10}" required /></label>
+          <label class="field"><span>Per tx (XLM)</span><input name="perTx" type="number" min="0.01" step="any" value="${a?Fs(a.per_tx_limit):1}" required /></label>
+          <label class="field"><span>Daily (XLM, 0 = none)</span><input name="daily" type="number" min="0" step="any" value="${a?Fs(a.daily_limit):3}" required /></label>
+          <label class="field"><span>Budget (XLM)</span><input name="total" type="number" min="0.01" step="any" value="${a?Fs(a.total_budget):10}" required /></label>
           <label class="field"><span>Allowlist</span><select name="merchant">${u}</select></label>
         </div>
         <button type="submit" class="btn btn-ghost" ${e||o?.revoked?"disabled":""}>Update policy</button>
@@ -172,7 +172,7 @@ ${JSON.stringify(o)}`);return o.getTransactionResponse}};r(et,"Errors",{ExpiredS
       <form class="owner-form" data-form="withdraw">
         <div class="owner-form-title">Withdraw unspent funds</div>
         <div class="withdraw-row">
-          <input name="amount" type="number" min="0.01" step="1" placeholder="XLM" required />
+          <input name="amount" type="number" min="0.01" step="any" placeholder="XLM" required />
           <button type="submit" class="btn btn-ghost" ${e?"disabled":""}>Withdraw to owner</button>
         </div>
       </form>
