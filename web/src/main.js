@@ -225,12 +225,15 @@ function flashHtml(flash, scope) {
     </div>`;
 }
 
-function activityHtml(ctx, contractId) {
+function activityHtml(ctx, contractId, agentOverride = null) {
   const rows =
     ctx.recent && ctx.recent.length
       ? ctx.recent
           .map((r) => {
-            const a = cfg.agents[r.agent] || { label: `Agent ${short(r.agent)}`, emoji: '🤖' };
+            const a =
+              agentOverride && r.agent === agentOverride.address
+                ? agentOverride
+                : cfg.agents[r.agent] || { label: `Agent ${short(r.agent)}`, emoji: '🤖' };
             const m = merchantInfo(r.merchant);
             return `
               <li class="feed-row">
@@ -398,7 +401,7 @@ function renderSandbox() {
       ${sb.agents.map((a, i) => agentCardHtml(a, 'sandbox', i)).join('')}
     </div>
     ${ownerPanelHtml(sb)}
-    ${activityHtml(sb, sb.contractId)}`;
+    ${activityHtml(sb, sb.contractId, { address: sb.agentKp.publicKey(), label: 'Sandbox agent', emoji: '🧪' })}`;
 }
 
 // ---------------------------------------------------------------------------

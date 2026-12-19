@@ -1,0 +1,175 @@
+{
+  "startedAt": "2026-12-19T04:08:10.040Z",
+  "wasmHash": "a5b6a1772b7458278254c2bc742f848ba52d1c90dc0b6567df4aa02dcaf4ba3e",
+  "txs": {
+    "deploy": "0521f7487e0d0c174869aba53705224f11ab1758547ef85bf00e42bd75af1d32",
+    "deposit": "f91756efb4d0e28e462938db8708a3c2cd62df0b4375739d07c9d30aafc99b66",
+    "createAgentAlice": "47c36512b532b9f924763cafcf58875db3620d152a5bf77edbc9ffeeaf23851a",
+    "pay3": "78ce7ef2515d0f7b4df3a330f417c860154dd8123fd6acc2e816d928c254dc6d",
+    "pay4": "b0eadb61f68565b98e0fa997e4be2e7fffda369baff89613c0606ff88e88da90",
+    "setPolicy": "7807d79c4604bc00183b5e7f648f33b3392f163ea559bd3c777ff5f305e2b7d4",
+    "pay1": "dd115832dd627edbb968785bfcd7012fdfa18a0639bf8bdfc1c7cb1c7c8c813d",
+    "revoke": "b53b0ea325d679732224556dce87e064575c1e198932b75b0c6cd548b1a0ec15",
+    "withdraw": "6916c1e9956a81bb8dc79fad463d55a18fad38023321f387cb131436792014a6",
+    "payBob": "7a7ecc6d29b6c595ecf43be0296b1b49e0882eea9f9c8a5532537778556d3dd9"
+  },
+  "checks": [
+    {
+      "name": "deploy vault (constructor: owner, native XLM SAC)",
+      "pass": true,
+      "detail": "tx 0521f7487e0d…"
+    },
+    {
+      "name": "owner deposits 25 XLM",
+      "pass": true,
+      "detail": "tx f91756efb4d0…"
+    },
+    {
+      "name": "create agent alice (5/tx, 8/day, 12 budget)",
+      "pass": true,
+      "detail": "tx 47c36512b532…"
+    },
+    {
+      "name": "duplicate agent is rejected",
+      "pass": true,
+      "detail": "got AgentAlreadyExists(#4)"
+    },
+    {
+      "name": "alice pays 3 XLM → merchant",
+      "pass": true,
+      "detail": "tx 78ce7ef2515d…"
+    },
+    {
+      "name": "policy: 6 XLM over 5 XLM per-tx limit → PerTxLimitExceeded (#8)",
+      "pass": true,
+      "detail": "code=8"
+    },
+    {
+      "name": "alice pays 4 XLM → merchant (spent today 7 / 8)",
+      "pass": true,
+      "detail": "tx b0eadb61f685…"
+    },
+    {
+      "name": "policy: 2 XLM would exceed 8 XLM daily limit → DailyLimitExceeded (#9)",
+      "pass": true,
+      "detail": "code=9"
+    },
+    {
+      "name": "owner set_policy: allowlist merchant + daily 20",
+      "pass": true,
+      "detail": "tx 7807d79c4604…"
+    },
+    {
+      "name": "policy: non-allow-listed merchant → MerchantNotAllowed (#12)",
+      "pass": true,
+      "detail": "code=12"
+    },
+    {
+      "name": "alice pays 1 XLM → allow-listed merchant (lifetime spent 8 / 12)",
+      "pass": true,
+      "detail": "tx dd115832dd62…"
+    },
+    {
+      "name": "owner pauses alice",
+      "pass": true,
+      "detail": "tx e420093b0cf5…"
+    },
+    {
+      "name": "policy: paused agent → AgentPaused (#5)",
+      "pass": true,
+      "detail": "code=5"
+    },
+    {
+      "name": "owner resumes alice",
+      "pass": true,
+      "detail": "tx 1b9ddadede46…"
+    },
+    {
+      "name": "policy: 5 XLM would exceed remaining 4 XLM budget → BudgetExceeded (#10)",
+      "pass": true,
+      "detail": "code=10"
+    },
+    {
+      "name": "owner revokes alice",
+      "pass": true,
+      "detail": "tx b53b0ea325d6…"
+    },
+    {
+      "name": "policy: revoked agent → AgentRevoked (#6)",
+      "pass": true,
+      "detail": "code=6"
+    },
+    {
+      "name": "revoked agent cannot be resumed → AgentRevoked (#6)",
+      "pass": true,
+      "detail": "code=6"
+    },
+    {
+      "name": "create agent bob (5/tx, no daily cap, 5 budget)",
+      "pass": true,
+      "detail": "tx 3c98340a777f…"
+    },
+    {
+      "name": "owner withdraws all 17 XLM",
+      "pass": true,
+      "detail": "tx 6916c1e9956a…"
+    },
+    {
+      "name": "policy: vault too low → InsufficientVaultBalance (#11)",
+      "pass": true,
+      "detail": "code=11"
+    },
+    {
+      "name": "owner deposits 5 XLM again",
+      "pass": true,
+      "detail": "tx 39a6d0803216…"
+    },
+    {
+      "name": "bob pays 2 XLM → merchant",
+      "pass": true,
+      "detail": "tx 7a7ecc6d29b6…"
+    },
+    {
+      "name": "create agent carol with 25-second expiry",
+      "pass": true,
+      "detail": "tx 1b7e42ef3d8d…"
+    },
+    {
+      "name": "carol pays 1 XLM before expiry",
+      "pass": true,
+      "detail": "tx c47bfb5bb143…"
+    },
+    {
+      "name": "policy: expired agent → AgentExpired (#7)",
+      "pass": true,
+      "detail": "code=7"
+    },
+    {
+      "name": "final vault stats: balance 2 XLM, 11 XLM spent over 5 payments, 3 agents",
+      "pass": true,
+      "detail": "{\"agent_count\":3,\"balance\":\"20000000\",\"owner\":\"GAPRRHJJOIO4HNSKVG46PLTPSLFJGENIBA4DNKJ5Z3JW7DHOATTAASAZ\",\"payment_count\":5,\"token\":\"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC\",\"total_spent\":\"110000000\"}"
+    },
+    {
+      "name": "recent_payments holds all 5 payments, newest first (carol’s 1 XLM)",
+      "pass": true,
+      "detail": "5 records"
+    },
+    {
+      "name": "alice record: revoked, spent 8 XLM, 3 payments",
+      "pass": true,
+      "detail": "spent=80000000 tx=3 revoked=true"
+    }
+  ],
+  "contractId": "CAADGP7WHN6N73JU7OAGCW46LK3CAIMXXAX2REG2KRJJSIPARFJFO3IN",
+  "finalStats": {
+    "agent_count": 3,
+    "balance": "20000000",
+    "owner": "GAPRRHJJOIO4HNSKVG46PLTPSLFJGENIBA4DNKJ5Z3JW7DHOATTAASAZ",
+    "payment_count": 5,
+    "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "total_spent": "110000000"
+  },
+  "finishedAt": "2026-12-19T04:10:30.016Z",
+  "passed": 29,
+  "failed": 0
+}

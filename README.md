@@ -111,6 +111,16 @@ Demo vault agents (testnet only):
 
 Blocked attempts (e.g. Scout trying 5 XLM when its per-tx limit is 4 XLM, Roast paying a non-allow-listed merchant) return the typed contract error in simulation, so the dashboard shows the rejection without submitting a transaction.
 
+### Verification log (2026-12-19, Stellar testnet)
+
+- **Unit tests:** `cargo test` → **21 passed, 0 failed** (limits, daily rollover, budget, expiry, allowlist, pause/resume/revoke, set_policy, vault balance, ring buffer, event encoding, authorization).
+- **Integration test on a fresh vault:** `node scripts/integration-testnet.mjs` → **29 / 29 checks passed** on contract `CAADGP7WHN6N73JU7OAGCW46LK3CAIMXXAX2REG2KRJJSIPARFJFO3IN` (deploy tx `0521f7487e0d0c174869aba53705224f11ab1758547ef85bf00e42bd75af1d32`, deposit `f91756efb4d0e28e462938db8708a3c2cd62df0b4375739d07c9d30aafc99b66`, 1st payment `78ce7ef2515d0f7b4df3a330f417c860154dd8123fd6acc2e816d928c254dc6d`, …). Full report: [`artifacts/testnet-integration-report.json`](artifacts/testnet-integration-report.json).
+- **Dashboard click-through on the demo vault `CAN76X5X…2NDRKT`:**
+  - Scout paid **1 XLM → Kimhae Roasters** from the browser: tx [`a30d0f6f6863f4834b6117313bdb4ee97a373ff903ffd9b75e6ab59b002c6f52`](https://stellar.expert/explorer/testnet/tx/a30d0f6f6863f4834b6117313bdb4ee97a373ff903ffd9b75e6ab59b002c6f52) (balance 94.5 → 93.5 XLM, Scout 5.25 / 8 XLM today).
+  - Scout **5 XLM** → blocked with `PerTxLimitExceeded (#8)`; nothing transferred, counters unchanged.
+  - Roast → **Galactic Cloud API** → blocked with `MerchantNotAllowed (#12)`.
+- **Sandbox launched from the browser** (fresh keys, Friendbot funded, deployed from the on-chain WASM): contract `CAZT7BUEA3I2CLKMKQ3A6TNNKSOR5V7MWMMGQ2E5ZQ3D45GLWBGT3MEB`, deploy tx [`77b00d9a7bcf4126934bc46da58012bbc4b477bb969a826c5b5fd7395b0639ff`](https://stellar.expert/explorer/testnet/tx/77b00d9a7bcf4126934bc46da58012bbc4b477bb969a826c5b5fd7395b0639ff), then agent paid 0.5 XLM ([`8c0e89268529fa2809d63a6871dc60ab9f33e7292b6ef74c54740d9278e4f614`](https://stellar.expert/explorer/testnet/tx/8c0e89268529fa2809d63a6871dc60ab9f33e7292b6ef74c54740d9278e4f614)), owner paused ([`44f119469ff86917214cf7f557c6390d4394464b12ed182c0f27ccc6bd799259`](https://stellar.expert/explorer/testnet/tx/44f119469ff86917214cf7f557c6390d4394464b12ed182c0f27ccc6bd799259)), resumed ([`5656fec367afcc1702a08eaed28835785fa7a2495435196830a8b8a3275cc012`](https://stellar.expert/explorer/testnet/tx/5656fec367afcc1702a08eaed28835785fa7a2495435196830a8b8a3275cc012)), revoked ([`8b3940a69acd2a3966466dbfe61df6ecdb81c26f7c0a1dfee429f8857cf52054`](https://stellar.expert/explorer/testnet/tx/8b3940a69acd2a3966466dbfe61df6ecdb81c26f7c0a1dfee429f8857cf52054)) and withdrew 1 XLM ([`f971089cecd864ffa84ab52bc029ca66d11b6ce6a1c2293ffc7b344c4e2ed51b`](https://stellar.expert/explorer/testnet/tx/f971089cecd864ffa84ab52bc029ca66d11b6ce6a1c2293ffc7b344c4e2ed51b)).
+
 ---
 
 ## How to run
@@ -172,6 +182,7 @@ build/paygauge.wasm   built contract (16 KB, 17 exported functions)
 scripts/              Node tooling: deploy-testnet.mjs, seed-demo.mjs, integration-testnet.mjs, build-web.mjs
 web/                  dashboard source (vanilla JS + @stellar/stellar-sdk, bundled by esbuild)
 docs/                 built static site served by GitHub Pages
+artifacts/            testnet integration test report (29/29 checks)
 ```
 
 ---
